@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block heading %}
+    My To-Do List
+{% endblock %}
+
+{% block content %}
+    <form action="{{ url_for('todos') }}" method="POST">
+        <input type="text" name="task_content" placeholder="Enter a new task..." required>
+        <input type="datetime-local" name="task_deadline">
+        <button type="submit">Add Task</button>
+    </form>
+    <hr>
+
+    <ul>
+        {% for item in items %}
+            <li class="task-item" data-deadline="{{ item.deadline.isoformat() if item.deadline else '' }}">
+                <span>
+                    {% if item.done %}
+                        <s>{{ item.task }}</s>
+                    {% else %}
+                        {{ item.task }}
+                    {% endif %}
+                </span>
+                <a href="{{ url_for('update', task_id=item.id) }}">Done</a>
+                <a href="{{ url_for('delete', task_id=item.id) }}">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <style>
+        .expired span {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+
+    <script>
+        function checkDeadlines() {
+            // Get the current time
+            const now = new Date();
+            
+            // Find all the list items that have a deadline
+            const tasks = document.querySelectorAll('.task-item[data-deadline]');
+            
+            tasks.forEach(task => {
+                // Get the deadline string from the data-deadline attribute
+                const deadlineString = task.dataset.deadline;
+                
+                // If there's a deadline, convert it to a Date object
+                if (deadlineString) {
+                    const deadline = new Date(deadlineString);
+                    
+                    // If the current time is past the deadline
+                    if (now > deadline) {
+                        // Add the 'expired' class to the list item
+                        task.classList.add('expired');
+                    }
+                }
+            });
+        }
+        
+        // Run the checkDeadlines function every second (1000 milliseconds)
+        setInterval(checkDeadlines, 1000);
+        
+        // Also run it once immediately when the page loads
+        checkDeadlines();
+    </script>
+{% endblock %}

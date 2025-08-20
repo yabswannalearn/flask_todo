@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Rei's Website{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; }
+        nav { border-bottom: 1px solid #ccc; padding-bottom: 1em; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#">Home</a> | <a href="/todos">To-Do-List</a>
+    </nav>
+    
+    <main>
+        <h1>{% block heading%}{% endblock %}</h1>
+
+        {% block content%} {% endblock %}
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2025 My Awesome Site</p>
+    </footer>
+
+</body>
+</html>
